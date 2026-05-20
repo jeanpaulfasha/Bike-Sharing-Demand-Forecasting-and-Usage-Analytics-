@@ -1,0 +1,30 @@
+Time series datasets, like bike sharing
+
+https://realseries.readthedocs.io/en/latest/pages/datasets.html?
+
+How to Confirm Outliers Programmatically
+========================================
+Q1 = df['count'].quantile(0.25)
+Q3 = df['count'].quantile(0.75)
+IQR = Q3 - Q1
+
+lower = Q1 - 1.5 * IQR
+upper = Q3 + 1.5 * IQR
+
+outliers = df[(df['count'] < lower) | (df['count'] > upper)]
+
+print("Number of outliers:", len(outliers))
+
+
+What to check next (critical thinking)
+======================================
+Ask:
+
+1.Do outliers happen at specific hours?
+2.Are they during working days?
+3.Are they seasonal (summer peaks)?
+
+Key Principle (remember this)
+=============================
+In time series, removing outliers blindly = destroying patterns
+
